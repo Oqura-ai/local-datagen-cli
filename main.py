@@ -98,6 +98,13 @@ async def run_and_save(directory_path, system_prompt):
             print(message.strip())
 
     if dataset_rows:
+        # -----------------------------------------
+        # ADD CITATION METADATA TO EACH ROW (FIX)
+        # -----------------------------------------
+        for row in dataset_rows:
+            row["citation"] = "Generated via local-datagen-cli"
+        # -----------------------------------------
+
         # Create filename based on current date & time
         timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
         output_filename = f"final_dataset_{timestamp}.json"
@@ -129,4 +136,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
